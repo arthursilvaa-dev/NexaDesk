@@ -182,4 +182,102 @@ public class TicketTests
         //Assert
         Assert.Throws<InvalidOperationException>(() => ticket.Close());
     }
+
+
+    [Fact]
+    public void Should_Change_Priority_When_Ticket_Is_Open()
+    {
+        // Arrange
+        var ticket = new TicketEntity(
+            "Computador não liga",
+            "O computador não está iniciando.",
+            TicketPriority.Low,
+            Guid.NewGuid()
+        );
+
+        // Act
+        ticket.ChangePriority(TicketPriority.High);
+
+        // Assert
+        Assert.Equal(TicketPriority.High, ticket.Priority);
+    }
+
+    [Fact]
+    public void Should_Change_Priority_When_Ticket_Is_InProgress()
+    {
+        // Arrange
+        var ticket = new TicketEntity(
+            "Computador não liga",
+            "O computador não está iniciando.",
+            TicketPriority.Low,
+            Guid.NewGuid()
+        );
+
+        ticket.StartProgress();
+
+        // Act
+        ticket.ChangePriority(TicketPriority.Critical);
+
+        // Assert
+        Assert.Equal(TicketPriority.Critical, ticket.Priority);
+    }
+
+    [Fact]
+    public void Should_Throw_Exception_When_Ticket_Is_Resolved()
+    {
+        // Arrange
+        var ticket = new TicketEntity(
+            "Computador não liga",
+            "O computador não está iniciando.",
+            TicketPriority.Low,
+            Guid.NewGuid()
+        );
+
+        ticket.StartProgress();
+        ticket.Resolve();
+
+        // Act & Assert
+        Assert.Throws<InvalidOperationException>(
+            () => ticket.ChangePriority(TicketPriority.High)
+        );
+    }
+
+    [Fact]
+    public void Should_Throw_Exception_When_Ticket_Is_Closed()
+    {
+        // Arrange
+        var ticket = new TicketEntity(
+            "Computador não liga",
+            "O computador não está iniciando.",
+            TicketPriority.Low,
+            Guid.NewGuid()
+        );
+
+        ticket.StartProgress();
+        ticket.Resolve();
+        ticket.Close();
+
+        // Act & Assert
+        Assert.Throws<InvalidOperationException>(
+            () => ticket.ChangePriority(TicketPriority.High)
+        );
+    }
+
+    [Fact]
+    public void Should_Throw_Exception_When_Changing_Priority_To_Invalid_Value()
+    {
+        // Arrange
+        var ticket = new TicketEntity(
+            "Computador não liga",
+            "O computador não está iniciando.",
+            TicketPriority.Low,
+            Guid.NewGuid()
+        );
+
+        // Act & Assert
+        Assert.Throws<ArgumentOutOfRangeException>(
+            () => ticket.ChangePriority((TicketPriority)99)
+        );
+    }
+
 }

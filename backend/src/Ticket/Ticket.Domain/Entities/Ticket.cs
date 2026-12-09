@@ -16,7 +16,6 @@ namespace Ticket.Domain.Entities
 
         public Ticket(string title, string description, TicketPriority priority, Guid requesterId)
         {
-            Id = Guid.NewGuid();
 
             if (string.IsNullOrWhiteSpace(title))
             {
@@ -71,6 +70,21 @@ namespace Ticket.Domain.Entities
                 throw new InvalidOperationException("O status do ticket deve estar como resolvido.");
             }
             Status = TicketStatus.Closed;
+        }
+
+        public void ChangePriority(TicketPriority newPriority)
+        {
+            if (Status != TicketStatus.Open && Status != TicketStatus.InProgress)
+            {
+                throw new InvalidOperationException("O status deve ser Aberto ou Em Progresso para que você possa mudar a prioridade!");
+            }
+            
+            if (!Enum.IsDefined(typeof(TicketPriority), newPriority))
+            {
+                throw new ArgumentOutOfRangeException(nameof(newPriority), "O valor está incorreto, confira os valores disponíveis do Enum.");
+            }
+
+            Priority = newPriority;
         }
     }
 
