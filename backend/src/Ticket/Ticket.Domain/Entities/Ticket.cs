@@ -14,6 +14,14 @@ namespace Ticket.Domain.Entities
         public Guid RequesterId { get; private set; } //Identificador do usuário que solicitou o chamado
 
 
+        // Utilizado exclusivamente pelo Entity Framework Core
+        private Ticket()
+        {
+            Title = null!;
+            Description = null!;
+        }
+
+
         public Ticket(string title, string description, TicketPriority priority, Guid requesterId)
         {
 

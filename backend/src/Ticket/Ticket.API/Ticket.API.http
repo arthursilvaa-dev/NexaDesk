@@ -1,6 +1,17 @@
+
 @Ticket.API_HostAddress = http://localhost:5273
 
-GET {{Ticket.API_HostAddress}}/weatherforecast/
-Accept: application/json
+### Criar um chamado
+POST {{Ticket.API_HostAddress}}/api/tickets
+Content-Type: application/json
 
-###
+{
+  "title": "Computador não liga",
+  "description": "O computador do departamento financeiro não apresenta sinais de energia.",
+  "priority": 1,
+  "requesterId": "a1b2c3d4-e5f6-4789-8123-456789abcdef"
+}
+
+### Consultar chamado por ID
+GET {{Ticket.API_HostAddress}}/api/tickets/73117420-3ba9-4c8e-9829-921694355cb5
+Accept: application/json
